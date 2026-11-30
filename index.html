@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小铭的AI铺 · Gemini 认证与使用教程</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e5eaf2;
+      --border-strong: #d5deeb;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #6366f1;
+      --accent-2: #0ea5e9;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #15803d;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-glow: 0 12px 32px rgba(37, 99, 235, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-soft: #131d33;
+      --surface-hover: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --accent: #818cf8;
+      --accent-2: #38bdf8;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(96, 165, 250, 0.3);
+      --success: #4ade80;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --success-border: rgba(74, 222, 128, 0.25);
+      --success-text: #86efac;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(251, 191, 36, 0.25);
+      --warn-text: #fde68a;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-glow: 0 12px 32px rgba(59, 130, 246, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Gemini-inspired ambient background aura */
+    .bg-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(640px 320px at 15% -5%, rgba(37, 99, 235, 0.10), transparent 70%),
+        radial-gradient(560px 300px at 85% 0%, rgba(99, 102, 241, 0.10), transparent 70%);
+    }
+
+    [data-theme="dark"] .bg-aura {
+      background:
+        radial-gradient(700px 360px at 15% -5%, rgba(37, 99, 235, 0.18), transparent 70%),
+        radial-gradient(620px 320px at 85% 0%, rgba(129, 140, 248, 0.16), transparent 70%);
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 66px;
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb 0%, #6366f1 55%, #0ea5e9 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-shop {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+      padding: 8px 13px;
+    }
+
+    .btn-shop:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .btn-qq {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      padding: 8px 14px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-qq:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text-secondary);
+      padding: 8px 12px;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .side-heading {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .progress-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-hover);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #6366f1, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .toc-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .toc-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link.active .toc-dot {
+      background: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-border);
+    }
+
+    /* Sidebar QQ Card */
+    .qq-side-card {
+      background: linear-gradient(145deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .qq-side-card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      top: -36px;
+      right: -36px;
+      pointer-events: none;
+    }
+
+    .qq-side-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .qq-side-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .qq-side-desc {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .qq-side-btn {
+      width: 100%;
+      background: #ffffff;
+      color: #1d4ed8;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .qq-side-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Main Column */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #6366f1, #0ea5e9);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .tag-blue {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .hero-card h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-lead {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    /* 3-Second Visual Overview Strip */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .overview-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .overview-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .ov-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .ov-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .ov-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Content Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sec-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--primary-border);
+    }
+
+    .sec-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Checklist */
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .prep-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .prep-item:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+
+    .prep-item.done {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .prep-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.15s ease;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .prep-item.done .prep-checkbox {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .prep-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .prep-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Callouts */
+    .callout {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid;
+      border-left-width: 4px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left-color: #f59e0b;
+      color: var(--warn-text);
+    }
+
+    .callout-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      border-left-color: var(--success);
+      color: var(--success-text);
+    }
+
+    .callout strong {
+      font-weight: 700;
+    }
+
+    /* Step Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      background: var(--surface-soft);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .step-box:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-box.done {
+      border-color: var(--success-border);
+      background: color-mix(in srgb, var(--success-bg) 55%, var(--surface));
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      padding: 3px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.02em;
+    }
+
+    .step-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .done-toggle:hover {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .step-box.done .done-toggle {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .step-text {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .step-text:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Action URL Card */
+    .url-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px 10px 16px;
+      flex-wrap: wrap;
+    }
+
+    .url-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary);
+      word-break: break-all;
+    }
+
+    .url-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .btn-copy {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-copy:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .url-bar.featured {
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+    }
+
+    .url-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .btn-primary-open {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border: none;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary-open:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-open {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn-open:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Tips Grid */
+    .tips-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tip-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .tip-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .tip-card h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .tip-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    details.faq-item summary {
+      padding: 15px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text);
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-hover);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(45deg);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Bottom QQ Support Banner */
+    .qq-banner {
+      border-radius: 22px;
+      padding: 28px 32px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #0284c7 100%);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qq-banner::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      right: -60px;
+      top: -80px;
+      pointer-events: none;
+    }
+
+    .qq-banner-info h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .qq-banner-info p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .qq-banner-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 1;
+    }
+
+    .qq-pill-big {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 9px 18px;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .qq-btn-big {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s ease;
+    }
+
+    .qq-btn-big:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .page-wrap {
+        grid-template-columns: 1fr;
+        padding: 18px 14px 56px;
+        gap: 18px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .qq-side-card {
+        display: none;
+      }
+
+      .toc-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .toc-link {
+        padding: 6px 10px;
+        font-size: 13px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+      }
+
+      .overview-grid,
+      .prep-grid,
+      .tips-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .section-card,
+      .qq-banner {
+        padding: 22px 18px;
+        border-radius: 18px;
+      }
+
+      .hero-card h1 {
+        font-size: 23px;
+      }
+
+      .topbar-inner {
+        padding: 0 14px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-aura" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">小铭的AI铺</span>
+          <span class="brand-sub">Gemini 认证与使用教程 · 极简纯净版</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="btn btn-shop" href="https://wzyp.cn/item/5d2d4i" target="_blank" rel="noopener">
+          <span>🛒 购买认证卡密 ↗</span>
+        </a>
+        <button class="btn btn-qq copy-trigger" type="button" data-copy="604382930" data-msg="已复制 QQ 客服群号：604382930">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>客服群 604382930</span>
+        </button>
+        <button class="btn btn-ghost" id="themeToggle" type="button">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Left Sticky Sidebar -->
+    <aside class="sidebar">
+      <div class="side-card">
+        <div class="side-heading">
+          <span>教程进度</span>
+          <span class="progress-pill" id="progressText">0 / 7 完成</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <ul class="toc-list">
+          <li><a class="toc-link active" href="#一认证教程"><span class="toc-dot"></span>一、认证前准备清单</a></li>
+          <li><a class="toc-link" href="#二详细步骤"><span class="toc-dot"></span>二、3 步完成认证激活</a></li>
+          <li><a class="toc-link" href="#三账号安全"><span class="toc-dot"></span>三、账号安全防风控</a></li>
+          <li><a class="toc-link" href="#四常见问题"><span class="toc-dot"></span>四、常见问题速查</a></li>
+          <li><a class="toc-link" href="#五客服群"><span class="toc-dot"></span>五、官方 QQ 客服群</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card qq-side-card">
+        <span class="qq-side-badge">💬 人工售后直达</span>
+        <div class="qq-side-num">604382930</div>
+        <p class="qq-side-desc">认证卡住、卡密核销或账号报错，进群备注订单号秒处理。</p>
+        <button class="qq-side-btn copy-trigger" type="button" data-copy="604382930" data-msg="已复制 QQ 客服群号：604382930">
+          一键复制 QQ 群号
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Reading Area -->
+    <div class="main-col">
+      <!-- Hero + 3-Second Overview -->
+      <section class="hero-card">
+        <div class="hero-tags">
+          <span class="tag tag-blue">✨ 小铭的AI铺 · 官方教程</span>
+          <span class="tag">⏱ 全程约 3 分钟</span>
+          <span class="tag">🚫 无 U 卡 / 纯净版</span>
+        </div>
+        <h1>小铭的AI铺 · Gemini 认证教程</h1>
+        <p class="hero-lead">
+          不用看冗长文字，跟着下面 <strong>3 个核心步骤</strong> 照做就能完成认证与使用；还没下单的用户可先点击
+          <a href="https://wzyp.cn/item/5d2d4i" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 700; text-decoration: none;">小铭的AI铺获取认证卡密 ↗</a>。
+        </p>
+
+        <div class="overview-grid">
+          <a class="overview-item" href="#一认证教程">
+            <span class="ov-num">01</span>
+            <div>
+              <div class="ov-title">先查网络与浏览器</div>
+              <div class="ov-desc">切稳定节点 + Chrome 无痕模式，避开 90% 报错</div>
+            </div>
+          </a>
+          <a class="overview-item" href="#二详细步骤">
+            <span class="ov-num">02</span>
+            <div>
+              <div class="ov-title">打开卡密认证入口</div>
+              <div class="ov-desc">前往 <strong>geminipass.si</strong> 输入卡密提交认证</div>
+            </div>
+          </a>
+          <a class="overview-item" href="#五客服群">
+            <span class="ov-num">03</span>
+            <div>
+              <div class="ov-title">遇问题直接进客服群</div>
+              <div class="ov-desc">QQ 群 <strong>604382930</strong>，带订单号快速售后</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 1: Preparation Checklist -->
+      <section class="section-card" id="一认证教程">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <div class="sec-icon">1</div>
+            <div>
+              <h2 class="sec-title">一、认证前准备清单（点击可打勾）</h2>
+              <div class="sec-sub">花 30 秒确认好这 4 项，后面一路顺畅不报错</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prep-grid">
+          <div class="prep-item checkable" data-key="prep-1">
+            <div class="prep-checkbox"></div>
+            <div>
+              <div class="prep-title">开启稳定节点（全局模式）</div>
+              <div class="prep-desc">推荐美国 / 日本 / 新加坡纯净节点，操作期间切勿频繁切换国家。</div>
+            </div>
+          </div>
+          <div class="prep-item checkable" data-key="prep-2">
+            <div class="prep-checkbox"></div>
+            <div>
+              <div class="prep-title">使用 Chrome 无痕窗口</div>
+              <div class="prep-desc">按快捷键新建无痕窗口，避免和浏览器里其他 Google 账号串号。</div>
+            </div>
+          </div>
+          <div class="prep-item checkable" data-key="prep-3">
+            <div class="prep-checkbox"></div>
+            <div>
+              <div class="prep-title">确认账号无地区异常</div>
+              <div class="prep-desc">账号语言与所用节点地区尽量匹配，且能正常登录 Google 首页。</div>
+            </div>
+          </div>
+          <div class="prep-item checkable" data-key="prep-4">
+            <div class="prep-checkbox"></div>
+            <div>
+              <div class="prep-title">复制好你的订单卡密</div>
+              <div class="prep-desc">准备好在 <a href="https://wzyp.cn/item/5d2d4i" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600; text-decoration: none;" onclick="event.stopPropagation()">小铭的AI铺 ↗</a> 下单收到的卡密，粘贴时留意不要带多余空格。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>⚠️ 温馨提示：</strong>本教程为纯净操作版，全程无需办理任何第三方 U 卡。请妥善保管自己的账号密码、验证码与订单卡密，切勿泄露给陌生人。
+        </div>
+      </section>
+
+      <!-- Section 2: Step by Step -->
+      <section class="section-card" id="二详细步骤">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <div class="sec-icon">2</div>
+            <div>
+              <h2 class="sec-title">二、3 步完成认证与激活</h2>
+              <div class="sec-sub">按 Step 1 → Step 3 顺序点开链接操作即可</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <!-- Step 1 -->
+          <div class="step-box" data-step="step-1">
+            <div class="step-top">
+              <div class="step-left">
+                <span class="step-tag">STEP 1</span>
+                <h3 class="step-name">无痕窗口登录 Google 账号</h3>
+              </div>
+              <button class="done-toggle" type="button">○ 标记完成</button>
+            </div>
+            <p class="step-text">
+              在已开启全局节点的电脑或手机上，用 <strong>Chrome 无痕模式</strong> 打开下方地址，登录你要认证的 Google 账号，确认页面能正常进入无安全拦截：
+            </p>
+            <div class="url-bar">
+              <span class="url-code">https://myaccount.google.com/</span>
+              <div class="url-btns">
+                <button class="btn btn-sm btn-copy copy-trigger" type="button" data-copy="https://myaccount.google.com/" data-msg="已复制 Google 账号入口网址">复制网址</button>
+                <a class="btn btn-sm btn-open" href="https://myaccount.google.com/" target="_blank" rel="noopener">直接打开 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-box" data-step="step-2">
+            <div class="step-top">
+              <div class="step-left">
+                <span class="step-tag">STEP 2</span>
+                <h3 class="step-name">打开卡密认证入口，提交卡密完成认证</h3>
+              </div>
+              <button class="done-toggle" type="button">○ 标记完成</button>
+            </div>
+            <p class="step-text">
+              保持同一无痕窗口和节点不变，打开下方 <strong>卡密认证入口</strong>，填入你下单收到的卡密并按页面指引完成提交与认证：
+            </p>
+            <div class="url-bar featured">
+              <div>
+                <span class="url-badge">★ 卡密认证入口</span>
+                <span class="url-code">https://www.geminipass.si/</span>
+              </div>
+              <div class="url-btns">
+                <button class="btn btn-sm btn-copy copy-trigger" type="button" data-copy="https://www.geminipass.si/" data-msg="已复制卡密认证入口网址">复制网址</button>
+                <a class="btn btn-sm btn-primary-open" href="https://www.geminipass.si/" target="_blank" rel="noopener">前往认证 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-box" data-step="step-3">
+            <div class="step-top">
+              <div class="step-left">
+                <span class="step-tag">STEP 3</span>
+                <h3 class="step-name">打开 Gemini 官网，核对会员权益生效</h3>
+              </div>
+              <button class="done-toggle" type="button">○ 标记完成</button>
+            </div>
+            <p class="step-text">
+              卡密认证完成后，打开下方 Gemini 官方入口（或直接按 <strong>刷新</strong>），查看左上角模型切换列表及订阅状态，显示对应高级版本即代表全部成功！
+            </p>
+            <div class="url-bar">
+              <span class="url-code">https://gemini.google.com/</span>
+              <div class="url-btns">
+                <button class="btn btn-sm btn-copy copy-trigger" type="button" data-copy="https://gemini.google.com/" data-msg="已复制 Gemini 官网地址">复制网址</button>
+                <a class="btn btn-sm btn-open" href="https://gemini.google.com/" target="_blank" rel="noopener">直接打开 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-success">
+          <strong>✅ 没立刻刷新出来？</strong> 退出账号重新登录一次，或关闭无痕窗口重新打开登录即可同步最新状态。
+        </div>
+      </section>
+
+      <!-- Section 3: Security -->
+      <section class="section-card" id="三账号安全">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <div class="sec-icon">3</div>
+            <div>
+              <h2 class="sec-title">三、账号长期稳定防风控 3 条建议</h2>
+              <div class="sec-sub">做好这 3 点，日常使用更安心</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tips-list">
+          <div class="tip-card">
+            <div class="tip-icon">🔐</div>
+            <h3>开启 2FA 两步验证</h3>
+            <p>在 Google 账号「安全性」里绑定验证器（如 Google Authenticator），并保存好备用恢复码。</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">📧</div>
+            <h3>绑定辅助邮箱</h3>
+            <p>填上自己常用的辅助邮箱，遇到登录安全校验时能第一时间收到验证码，防止锁号。</p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">🌐</div>
+            <h3>固定 1～2 个节点</h3>
+            <p>日常使用尽量固定常用地区节点，不要一天内频繁横跨多个国家登录，降低风控概率。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: FAQ -->
+      <section class="section-card" id="四常见问题">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <div class="sec-icon">4</div>
+            <div>
+              <h2 class="sec-title">四、常见问题速查</h2>
+              <div class="sec-sub">遇到报错先对照这里，30 秒定位原因</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>打开 Gemini 提示“所在国家/地区暂不支持”？</span>
+              <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-body">
+              当前代理节点 IP 不在支持地区，或分流规则未接管 Google 流量。请切换至纯净的美区/日本/新加坡节点，开启<strong>全局模式</strong>并在无痕窗口重新打开。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>登录时提示“无法验证您的身份 / 无法验证此设备”？</span>
+              <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-body">
+              多半是公共共享节点 IP 污染或短时间频繁切设备导致。建议更换干净节点，等待 12～24 小时后再用常用设备登录。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>激活完成了，但页面还是普通版没变化？</span>
+              <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-body">
+              先看浏览器右上角头像，确认当前切的是刚才认证的那个 Google 账号；确认无误后清除缓存或重新登录即可刷新权益。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>卡密提示无效，或操作卡住需要人工协助？</span>
+              <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-body">
+              保存好你的 <strong>订单号 + 报错完整截图</strong>，直接加入官方 QQ 客服群 <strong>604382930</strong> 联系群内客服，第一时间帮你核实解决。
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Section 5: Bottom QQ Support Banner -->
+      <section class="qq-banner" id="五客服群">
+        <div class="qq-banner-info">
+          <h2>💬 遇到问题？进官方 QQ 客服群直接问</h2>
+          <p>加群请备注你的订单号或遇到的问题，群内客服在线协助处理与售后保障。</p>
+        </div>
+        <div class="qq-banner-right">
+          <span class="qq-pill-big">604382930</span>
+          <button class="qq-btn-big copy-trigger" type="button" data-copy="604382930" data-msg="已复制 QQ 客服群号：604382930，打开 QQ 搜索加群即可！">
+            复制 QQ 群号
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        小铭的AI铺 · Gemini 认证使用教程 · 官方 QQ 客服群：604382930 ·
+        <a href="https://wzyp.cn/item/5d2d4i" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: none; font-weight: 600;">进入小铺下单 ↗</a>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Toast helper
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = '✓ ' + msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    // Dark mode toggle
+    const themeBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    if (localStorage.getItem('gemini-guide-theme') === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '浅色';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('gemini-guide-theme', 'light');
+        themeBtn.textContent = '深色';
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('gemini-guide-theme', 'dark');
+        themeBtn.textContent = '浅色';
+      }
+    });
+
+    // Copy buttons with toast feedback
+    document.querySelectorAll('.copy-trigger').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy') || '';
+        const msg = btn.getAttribute('data-msg') || ('已复制：' + text);
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(msg);
+        } catch {
+          const input = document.createElement('input');
+          input.value = text;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+          showToast(msg);
+        }
+      });
+    });
+
+    // Interactive checklist + step completion progress
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const prepItems = Array.from(document.querySelectorAll('.prep-item.checkable'));
+    const stepBoxes = Array.from(document.querySelectorAll('.step-box'));
+    const totalCount = prepItems.length + stepBoxes.length;
+
+    function updateProgress() {
+      const donePrep = prepItems.filter((el) => el.classList.contains('done')).length;
+      const doneSteps = stepBoxes.filter((el) => el.classList.contains('done')).length;
+      const done = donePrep + doneSteps;
+      progressText.textContent = `${done} / ${totalCount} 完成`;
+      progressBar.style.width = `${Math.round((done / totalCount) * 100)}%`;
+    }
+
+    prepItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('done');
+        const box = item.querySelector('.prep-checkbox');
+        box.textContent = item.classList.contains('done') ? '✓' : '';
+        updateProgress();
+      });
+    });
+
+    stepBoxes.forEach((box) => {
+      const btn = box.querySelector('.done-toggle');
+      btn.addEventListener('click', () => {
+        box.classList.toggle('done');
+        const isDone = box.classList.contains('done');
+        btn.textContent = isDone ? '✓ 已完成' : '○ 标记完成';
+        updateProgress();
+        if (isDone) showToast('太棒了，继续下一步！');
+      });
+    });
+
+    updateProgress();
+
+    // Active TOC highlight on scroll
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+    const sections = tocLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            tocLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-18% 0px -65% 0px' }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+</html>
