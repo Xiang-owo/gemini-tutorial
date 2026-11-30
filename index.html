@@ -846,6 +846,89 @@
       color: #fff;
     }
 
+    /* Shop Showcase Grid */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .product-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .product-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .prod-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .prod-icon.claude { background: linear-gradient(135deg, #d97706, #ea580c); }
+    .prod-icon.codex  { background: linear-gradient(135deg, #059669, #0d9488); }
+    .prod-icon.grok   { background: linear-gradient(135deg, #334155, #0f172a); }
+    .prod-icon.muse   { background: linear-gradient(135deg, #9333ea, #ec4899); }
+
+    .prod-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prod-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .prod-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .shop-cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-size: 14px;
+      color: var(--text);
+    }
+
     /* Tips Grid */
     .tips-list {
       display: grid;
@@ -1095,7 +1178,8 @@
 
       .overview-grid,
       .prep-grid,
-      .tips-list {
+      .tips-list,
+      .shop-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1133,7 +1217,7 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">小铭的AI铺</span>
-          <span class="brand-sub">Gemini 认证与使用教程 · 极简纯净版</span>
+          <span class="brand-sub">Gemini 认证教程 · 热门 AI 工具一站式供应</span>
         </div>
       </a>
 
@@ -1166,7 +1250,8 @@
           <li><a class="toc-link" href="#二详细步骤"><span class="toc-dot"></span>二、3 步完成认证激活</a></li>
           <li><a class="toc-link" href="#三账号安全"><span class="toc-dot"></span>三、账号安全防风控</a></li>
           <li><a class="toc-link" href="#四常见问题"><span class="toc-dot"></span>四、常见问题速查</a></li>
-          <li><a class="toc-link" href="#五客服群"><span class="toc-dot"></span>五、官方 QQ 客服群</a></li>
+          <li><a class="toc-link" href="#五热门商品"><span class="toc-dot"></span>五、小铺更多 AI 商品</a></li>
+          <li><a class="toc-link" href="#六客服群"><span class="toc-dot"></span>六、官方 QQ 客服群</a></li>
         </ul>
       </div>
 
@@ -1187,12 +1272,12 @@
         <div class="hero-tags">
           <span class="tag tag-blue">✨ 小铭的AI铺 · 官方教程</span>
           <span class="tag">⏱ 全程约 3 分钟</span>
-          <span class="tag">🚫 无 U 卡 / 纯净版</span>
+          <span class="tag">⚡ 24 小时自动发货</span>
         </div>
         <h1>小铭的AI铺 · Gemini 认证教程</h1>
         <p class="hero-lead">
-          不用看冗长文字，跟着下面 <strong>3 个核心步骤</strong> 照做就能完成认证与使用；还没下单的用户可先点击
-          <a href="https://wzyp.cn/item/5d2d4i" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 700; text-decoration: none;">小铭的AI铺获取认证卡密 ↗</a>。
+          跟着下面 <strong>3 个核心步骤</strong> 即可轻松完成 Gemini 认证与使用；小铺同时供应 <strong>Claude、Codex、Grok、Muse</strong> 等各类热门 AI 工具与订阅，点击
+          <a href="https://wzyp.cn/item/5d2d4i" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 700; text-decoration: none;">前往小铭的AI铺选购 ↗</a>。
         </p>
 
         <div class="overview-grid">
@@ -1210,7 +1295,7 @@
               <div class="ov-desc">前往 <strong>geminipass.si</strong> 输入卡密提交认证</div>
             </div>
           </a>
-          <a class="overview-item" href="#五客服群">
+          <a class="overview-item" href="#六客服群">
             <span class="ov-num">03</span>
             <div>
               <div class="ov-title">遇问题直接进客服群</div>
@@ -1264,7 +1349,7 @@
         </div>
 
         <div class="callout callout-warn">
-          <strong>⚠️ 温馨提示：</strong>本教程为纯净操作版，全程无需办理任何第三方 U 卡。请妥善保管自己的账号密码、验证码与订单卡密，切勿泄露给陌生人。
+          <strong>⚠️ 温馨提示：</strong>请严格按步骤顺序操作，并妥善保管自己的账号密码、验证码与订单卡密，切勿泄露给陌生人。
         </div>
       </section>
 
@@ -1439,8 +1524,60 @@
         </div>
       </section>
 
-      <!-- Section 5: Bottom QQ Support Banner -->
-      <section class="qq-banner" id="五客服群">
+      <!-- Section 5: More Products in 小铭的AI铺 -->
+      <section class="section-card" id="五热门商品">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <div class="sec-icon">5</div>
+            <div>
+              <h2 class="sec-title">五、小铭的AI铺 · 更多热门 AI 商品</h2>
+              <div class="sec-sub">除 Gemini 认证外，小铺还长期稳定供应多款主流 AI 会员与工具</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-grid">
+          <div class="product-card">
+            <div class="prod-icon claude">C</div>
+            <div>
+              <div class="prod-name">Claude 订阅 / 直充 <span class="prod-badge">热门</span></div>
+              <div class="prod-desc">高人气写作与编程主力模型，支持官方直充与多种套餐方案，稳定省心。</div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="prod-icon codex">X</div>
+            <div>
+              <div class="prod-name">Codex / ChatGPT 系列 <span class="prod-badge">开发必备</span></div>
+              <div class="prod-desc">涵盖 Codex 编程助手与 Plus / Pro 官方订阅直充，助力高效写代码与日常办公。</div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="prod-icon grok">G</div>
+            <div>
+              <div class="prod-name">Grok 会员订阅 <span class="prod-badge">实时联网</span></div>
+              <div class="prod-desc">支持实时热点检索与深度推理，官方渠道直充，30 天质保售后无忧。</div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="prod-icon muse">M</div>
+            <div>
+              <div class="prod-name">Muse 及更多精选 AI 商品 <span class="prod-badge">全品类</span></div>
+              <div class="prod-desc">提供 Muse 及各类热门 AI 创作、效率与开发工具，持续上新满足多样需求。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-cta-bar">
+          <span><strong>🛒 小铭的AI铺</strong> — 自动发货 · 稳定供应 · 售后直达 QQ 群 604382930</span>
+          <a class="btn btn-sm btn-primary-open" href="https://wzyp.cn/item/5d2d4i" target="_blank" rel="noopener">进入小铺逛逛 ↗</a>
+        </div>
+      </section>
+
+      <!-- Section 6: Bottom QQ Support Banner -->
+      <section class="qq-banner" id="六客服群">
         <div class="qq-banner-info">
           <h2>💬 遇到问题？进官方 QQ 客服群直接问</h2>
           <p>加群请备注你的订单号或遇到的问题，群内客服在线协助处理与售后保障。</p>
@@ -1454,7 +1591,7 @@
       </section>
 
       <footer class="footer">
-        小铭的AI铺 · Gemini 认证使用教程 · 官方 QQ 客服群：604382930 ·
+        小铭的AI铺 · Gemini / Claude / Codex / Grok / Muse 一站式 AI 服务 · 官方 QQ 客服群：604382930 ·
         <a href="https://wzyp.cn/item/5d2d4i" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: none; font-weight: 600;">进入小铺下单 ↗</a>
       </footer>
     </div>
